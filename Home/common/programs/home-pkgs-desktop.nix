@@ -11,6 +11,7 @@
     ./helix.nix
     ./zellij.nix
     ./halloy.nix
+    ./signal.nix
   ];
   home.packages = with pkgs; [
     onlyoffice-desktopeditors
@@ -20,7 +21,6 @@
     nixfmt-tree
     kicad
     nil
-    signal-desktop
     element-desktop
     nixd
     webcord-vencord
