@@ -12,11 +12,11 @@
   gtk = {
     enable = true;
     theme = {
-      name = "Everforest-dark";
+      name = "Everforest-Dark";
       package = pkgs.everforest-gtk-theme;
     };
     gtk4 = {
-      theme.name = "Everforest-dark";
+      theme.name = "Everforest-Dark";
       theme.package = pkgs.everforest-gtk-theme;
     };
     iconTheme = {
