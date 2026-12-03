@@ -10,7 +10,7 @@
     networkmanager.enable = true;
 
     #useNetworkd = true;
-    useDHCP = true;
+    #    useDHCP = true;
     #wireless.iwd = {
     #  enable = true;
     #};
