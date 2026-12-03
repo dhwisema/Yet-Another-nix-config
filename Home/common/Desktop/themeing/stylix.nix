@@ -2,6 +2,8 @@
   inputs,
   lib,
   pkgs,
+  stylix,
+  ...
 }:
 {
   stylix.enableReleaseChecks = false;
