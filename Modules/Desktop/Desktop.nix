@@ -7,6 +7,6 @@
 {
   imports = [
     ./Niri/niri-base.nix
-    #./Gnome/default.nix
+    ./Niri/stylix.nix
   ];
 }
