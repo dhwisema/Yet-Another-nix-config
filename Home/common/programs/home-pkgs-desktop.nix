@@ -11,7 +11,6 @@
     ./helix.nix
     ./zellij.nix
     ./halloy.nix
-    ./signal.nix
   ];
   home.packages = with pkgs; [
     onlyoffice-desktopeditors
