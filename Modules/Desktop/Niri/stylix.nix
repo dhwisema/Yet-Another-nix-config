@@ -14,9 +14,9 @@
   stylix.autoEnable = true;
   stylix.targets.qt.platform = lib.mkForce "qtct";
   stylix.cursor = {
-    name = "BreezeX-RosePine-Linux";
-    package = pkgs.rose-pine-cursor;
-    size = 18;
+    name = "everforest-cursors";
+    package = pkgs.everforest-cursors;
+    size = 24;
   };
 
 }
