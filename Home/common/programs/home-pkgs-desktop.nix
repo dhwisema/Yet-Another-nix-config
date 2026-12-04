@@ -27,6 +27,7 @@
     age
     sops
     halloy
+    signal-desktop
   ];
   # xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }";
 }

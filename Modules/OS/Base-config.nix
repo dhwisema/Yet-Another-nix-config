@@ -6,9 +6,6 @@
   inputs,
   ...
 }:
-let
-  colors = (import ../../colors.nix).colors;
-in
 {
   imports = [
     ./nix-config.nix
