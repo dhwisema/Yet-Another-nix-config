@@ -14,7 +14,10 @@
       extraConfig = ''
         db postgres "host=/run/postgresql dbname=soju"
       '';
-      list = [ ];
+      listen = [
+        "http+unix:///run/soju/soju.sock"
+        "http+prometheus://localhost:6668"
+      ];
     };
     postgresql = {
       ensureDatabases = [ "soju" ];
