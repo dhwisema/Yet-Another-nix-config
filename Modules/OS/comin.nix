@@ -47,7 +47,7 @@ in
     ProtectHostname = true;
     PrivateDevices = true;
     PrivateTmp = true;
-    ProtectHome = true;
+    #ProtectHome = true;
     LockPersonality = true;
     MemoryDenyWriteExecute = true;
     RestrictRealtime = true;
