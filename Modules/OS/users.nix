@@ -7,14 +7,6 @@
   ...
 }:
 {
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-    };
-  };
 
   # Open ports in the firewall.
   #lowkey i think i can close this now because tailscale...
@@ -41,7 +33,7 @@
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOYRUmdnul4rT/X5QgRHfuN0o+5QLoVjxXB43ba473+x irrelevancy@Jester"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVkFiDUTkFwLQ3g13XgdN5ekhmNYo5whYn+JmjTvLYu huntingdog5forsteam@gmail.com" # beau
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPRfTaWtXV2hXANtyDFTw+4rCjJxHyRi8JCTNxloOvYM root@localhost"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPRfTaWtXV2hXANtyDFTw+4rCjJxHyRi8JCTNxloOvYM root@localhost" # ipad
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID9bfJk1N+ux1chNnNU1Iyi7sKAMTWPQ+gqEyPAmdoq5 huntingdog5forsteam@gmail.com"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP970hCTcgEsksmoq6Q+Mb5Sbb1kSyR5KXFxep1Awe+j dhwisema@ipone"
       ];

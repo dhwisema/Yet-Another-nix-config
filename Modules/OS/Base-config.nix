@@ -13,6 +13,7 @@
     ./../Programs/basepkgs.nix
     ../../Home/hm.nix
     ./systemd.nix
+    ./ssh.nix
     inputs.sops-nix.nixosModules.sops
     inputs.nixos-hardware.nixosModules.common-pc-ssd
   ];
