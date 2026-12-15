@@ -11,8 +11,15 @@
   services.openssh = {
     enable = true;
     settings = {
-      PermitRootLogin = "no";
+      AllowAgentForwarding = false;
+      AllowTcpForwarding = false;
+      ChallengeResponseAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      LogLevel = "VERBOSE";
       PasswordAuthentication = false;
+      PermitRootLogin = "prohibit-password";
+      TCPKeepAlive = true;
+      X11Forwarding = false;
     };
   };
   systemd.services.sshd.serviceConfig =
