@@ -79,15 +79,7 @@
   };
   #services
   services = {
-    bootvine.enable = true;
-    tuned = {
-      # tuned powermanagement
-      enable = true;
-      settings = {
-        dynamic_tuning = true;
-      };
-    };
-    firewalld.enable = true; # firewall goodness
+    firewalld.enable = true; # firewlal
     tailscale.enable = true; # tailscale
     tailscale.openFirewall = true;
   };

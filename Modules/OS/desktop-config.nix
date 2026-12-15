@@ -29,6 +29,14 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+  services.bootvine.enable = true;
+  services.tuned = {
+    # tuned powermanagement
+    enable = true;
+    settings = {
+      dynamic_tuning = true;
+    };
+  };
 
   hardware.bluetooth.enable = true;
   services.flatpak = {
