@@ -1,0 +1,84 @@
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
+
+  services = {
+    soju = {
+      enable = true;
+      acceptProxyIP = [ "localhost" ];
+      messageStoreDriver = "db";
+      extraConfig = ''
+        db postgres "host=/run/postgresql dbname=soju"
+      '';
+      list = [ ];
+    };
+    postgresql = {
+      ensureDatabases = [ "soju" ];
+      ensureUsers = [
+        {
+          name = "soju";
+          ensureDBOwnership = true;
+        }
+      ];
+    };
+    caddy.virtualHosts = {
+      "soju.pumat.cougar-betelgeuse.ts.net".extraConfig = ''
+        import tailscale "soju"
+        reverse_proxy unix//run/soju/soju.sock
+      '';
+    };
+  };
+
+  systemd.services = {
+    caddy.serviceConfig.SupplementaryGroups = [ "soju" ];
+    soju = {
+      after = [ "postgresql.target" ];
+      requires = [ "postgresql.target" ];
+      wants = [ "postgresql.target" ];
+
+      serviceConfig = {
+        DynamicUser = lib.mkForce false;
+        User = "soju";
+        Group = "soju";
+        RuntimeDirectoryMode = "0750";
+
+        CapabilityBoundingSet = [ "" ];
+        LockPersonality = true;
+        MemoryDenyWriteExecute = true;
+        NoNewPrivileges = true;
+        PrivateDevices = true;
+        PrivateTmp = true;
+        PrivateUsers = true;
+        ProtectHome = true;
+        ProtectProc = "invisible";
+        ProtectSystem = "strict";
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        SystemCallArchitectures = "native";
+        SystemCallFilter = [
+          "@system-service"
+          "~@privileged @resources"
+        ];
+        UMask = "0057";
+      };
+    };
+  };
+
+  users = {
+    groups.soju = { };
+    users.soju = {
+      group = "soju";
+      isSystemUser = true;
+    };
+  };
+
+}
