@@ -21,6 +21,9 @@
       ];
     };
     postgresql = {
+      enable = true;
+      package = pkgs.postgresql_19;
+      settings.io_method = "io_uring";
       ensureDatabases = [ "soju" ];
       ensureUsers = [
         {
@@ -32,7 +35,6 @@
   };
 
   systemd.services = {
-    caddy.serviceConfig.SupplementaryGroups = [ "soju" ];
     soju = {
       after = [ "postgresql.target" ];
       requires = [ "postgresql.target" ];
