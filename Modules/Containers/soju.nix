@@ -5,17 +5,20 @@
   ...
 }:
 {
-  #tailscale serve --service=svc:soju --https=443 --bg unix:/run/soju/soju.sock
+  #sudo tailscale serve --service=svc:soju --tcp=6697 --bg tcp://localhost:6697
   services = {
     soju = {
       hostName = "cougar-betelgeuse.ts.net";
       enable = true;
       acceptProxyIP = [ "localhost" ];
+      tlsCertificate = "/var/lib/soju/cert.pem";
+      tlsCertificateKey = "/var/lib/soju/key.pem";
       messageStoreDriver = "db";
       extraConfig = ''
         db postgres "host=/run/postgresql dbname=soju"
       '';
       listen = [
+        "ircs://127.0.0.1:6697"
         "http+unix:///run/soju/soju.sock"
         "http+prometheus://localhost:6668"
       ];
