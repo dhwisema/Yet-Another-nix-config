@@ -5,6 +5,9 @@
     group = "immich";
     mediaLocation = "/data/immich";
     machine-learning.enable = true;
-    host = "localhost";
+    #change to false and "localhost" after setup
+    host = "0.0.0.0";
+    openFirewall = true;
+
   };
 }
