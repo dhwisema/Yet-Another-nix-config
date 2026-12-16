@@ -4,6 +4,7 @@
   imports = [
     ../../Modules/Containers/CWA.nix
     ../../Modules/Containers/Miniflux.nix
+    ../../Modules/Containers/immich.nix
   ];
   fileSystems = {
     "/".options = [

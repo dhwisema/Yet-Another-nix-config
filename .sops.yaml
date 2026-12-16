@@ -1,8 +1,0 @@
-keys:
-  - &irrelevancy age1frleydx230mxmva5qu2ql2gtaczsganzc9ty08yscj7gcn2z0css5xypxh
-creation_rules:
-  -path_regex: secrets/secrets.yaml$
-   key_groups:
-   - age:
-     - *primary
-    
