@@ -14,11 +14,6 @@
       extraConfig = ''
         db postgres "host=/run/postgresql dbname=soju"
       '';
-      listen = [
-        "unix+admin://"
-        "http+unix:///run/soju/soju.sock"
-        "http+prometheus://localhost:6668"
-      ];
     };
     postgresql = {
       enable = true;
