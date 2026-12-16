@@ -8,7 +8,7 @@
   #tailscale serve --service=svc:soju --https=443 --bg unix:/run/soju/soju.sock
   services = {
     soju = {
-      hostName = "pumat.cougar-betelgeuse.ts.net";
+      hostName = "cougar-betelgeuse.ts.net";
       enable = true;
       acceptProxyIP = [ "localhost" ];
       messageStoreDriver = "db";
