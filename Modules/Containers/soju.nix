@@ -28,12 +28,6 @@
         }
       ];
     };
-    caddy.virtualHosts = {
-      "soju.pumat.cougar-betelgeuse.ts.net".extraConfig = ''
-        import tailscale "soju"
-        reverse_proxy unix//run/soju/soju.sock
-      '';
-    };
   };
 
   systemd.services = {

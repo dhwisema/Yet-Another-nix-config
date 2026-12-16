@@ -22,7 +22,6 @@
   imports = [
     ../../Modules/Containers/Jellyfin.nix
     ../../Modules/Containers/ARR.nix
-    ../../Modules/Containers/caddy.nix
     ../../Modules/Containers/soju.nix
   ];
 }
