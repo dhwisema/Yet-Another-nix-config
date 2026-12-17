@@ -7,6 +7,7 @@
     machine-learning.enable = true;
     #change to false and "localhost" after setup
     host = "localhost";
+    openFirewall = true;
 
   };
 }
