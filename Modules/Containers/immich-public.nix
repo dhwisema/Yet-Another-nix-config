@@ -1,7 +1,7 @@
 { pkgs, lib, ... }: {
   services.immich-public-proxy = {
     enable = true;
-    immichUrl = "immich.cougar-betelgeuse.ts.net";
+    immichUrl = "https://immich.cougar-betelgeuse.ts.net";
     settings = {
       PUBLIC_BASE_URL = "pics.irrelevancyisthygoal.com";
       port = 3000;
