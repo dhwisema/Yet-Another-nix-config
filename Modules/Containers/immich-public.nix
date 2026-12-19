@@ -2,15 +2,40 @@
   services.immich-public-proxy = {
     enable = true;
     immichUrl = "https://immich.cougar-betelgeuse.ts.net";
+    port = 3000;
     settings = {
-      PUBLIC_BASE_URL = "pics.irrelevancyisthygoal.com";
-      port = 3000;
-      showHomePage = true;
-      allowDownloadAll = 1; # 0 = off, 1 = follow Immich share link, 2 = always on
-      downloadOriginalPhoto = true;
-      downloadRawPhoto = true;
+      ipp = {
+        allowDownload = 1;
+        trustProxy = 1;
+        maxZoomQuality = "fullsize";
+        gallery = {
+          showExpiryDate = true;
+        };
+        showMetadata = {
+          description = {
+            caption = true;
+          };
+          exif = {
+            dateTimeOriginal = true;
+            fileName = true;
+            dimensions = true;
+            fileSize = true;
+            make = true;
+            model = true;
+            lensModel = true;
+            exposureTime = true;
+            iso = true;
+            fNumber = true;
+            focalLength = true;
+          };
+          location = {
+            state = true;
+          };
+        };
+      };
     };
   };
+
   systemd.services.immich-public-proxy = {
     serviceConfig = {
       DynamicUser = true;
