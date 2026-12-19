@@ -36,7 +36,7 @@
       RestrictNamespaces = true;
       RemoveIPC = true;
       StateDirectory = "caddy";
-      ReadWritePaths = [ "/var/lib/caddy" ];
+      #ReadWritePaths = [ "/var/lib/caddy" ];
       AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
       CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
       RestrictAddressFamilies = [
