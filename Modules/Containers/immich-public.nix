@@ -5,6 +5,15 @@
     settings = {
       PUBLIC_BASE_URL = "pics.irrelevancyisthygoal.com";
       port = 3000;
+      DOWNLOAD_ORIGINAL_PHOTO = true;
+      DOWNLOAD_RAW_PHOTO = true;
+      ALLOW_DOWNLOAD_ALL = 1; # 1 = allow downloading all/albums
+
+      # Show the public homepage instead of redirecting/404ing on "/"
+      SHOW_HOME_PAGE = true;
+
+      # Trust reverse proxy headers (X-Forwarded-For / X-Forwarded-Proto) from Caddy
+      TRUST_PROXY = true;
     };
   };
   systemd.services.immich-public-proxy = {
