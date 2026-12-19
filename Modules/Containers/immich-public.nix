@@ -25,12 +25,13 @@
       RestrictSUIDSGID = true;
       RestrictNamespaces = true;
       RemoveIPC = true;
-      MemoryDenyWriteExecute = true;
+      #MemoryDenyWriteExecute = true;
       CapabilityBoundingSet = "";
       AmbientCapabilities = "";
       RestrictAddressFamilies = [
         "AF_INET"
         "AF_INET6"
+        "AF_UNIX"
       ];
       SystemCallArchitectures = "native";
       SystemCallFilter = [
