@@ -5,7 +5,7 @@
   ...
 }:
 let
-  comin = config.services.comin.package;
+  comin = inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
   ripgrep = pkgs.ripgrep;
   coreutils = pkgs.coreutils;
   systemd = pkgs.systemd;
