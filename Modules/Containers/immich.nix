@@ -74,7 +74,6 @@ in
   };
 
   systemd.services.immich-machine-learning.serviceConfig = Hardening // {
-    PrivateDevices = true;
     ReadWritePaths = [
       "/var/cache/immich"
       "/var/lib/immich"
