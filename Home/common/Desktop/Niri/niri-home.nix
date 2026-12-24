@@ -83,7 +83,7 @@
         "Mod+A".spawn = [ "pavucontrol" ];
         "Mod+T" = {
           _props.hotkey-overlay-title = "Open a Terminal";
-          spawn = [ "ghostty" ];
+          spawn = [ "kitty" ];
         };
         "Mod+D".spawn = [ "webcord" ];
         "Mod+B".spawn = [ "glide" ];

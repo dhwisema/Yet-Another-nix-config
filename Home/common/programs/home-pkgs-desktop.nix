@@ -7,7 +7,7 @@
 {
   imports = [
     ./glide.nix
-    ./ghostty.nix
+    ./kitty.nix
     ./helix.nix
     ./zellij.nix
     ./halloy.nix
