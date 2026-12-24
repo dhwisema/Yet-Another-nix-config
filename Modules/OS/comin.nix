@@ -5,7 +5,7 @@
   ...
 }:
 let
-  comin = inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
+  comin = config.services.comin.package;
   ripgrep = pkgs.ripgrep;
   coreutils = pkgs.coreutils;
   systemd = pkgs.systemd;
@@ -25,6 +25,9 @@ in
 {
   imports = [
     inputs.comin.nixosModules.comin
+  ];
+  nixpkgs.overlays = [
+    inputs.comin.overlays.default
   ];
   services.comin = {
     enable = true;
