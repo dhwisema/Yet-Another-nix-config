@@ -5,6 +5,8 @@
     ../../Modules/Containers/CWA.nix
     ../../Modules/Containers/Miniflux.nix
     ../../Modules/Containers/immich.nix
+    ../../Modules/Containers/victoriaLogs.nix
+    ../../Modules/Containers/victoriaMetrics.nix
   ];
   fileSystems = {
     "/".options = [
