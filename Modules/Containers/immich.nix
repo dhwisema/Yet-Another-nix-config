@@ -42,7 +42,6 @@ let
     SystemCallFilter = [
       "@system-service"
       "~@privileged"
-      "~@resources"
     ];
   };
 in
@@ -67,10 +66,6 @@ in
   };
   systemd.services.immich-server.serviceConfig = Hardening // {
 
-    SystemCallFilter = lib.mkForce [
-      "@system-service"
-      "~@privileged"
-    ];
     DevicePolicy = "closed";
     DeviceAllow = [
       "/dev/dri/renderD128 rw"
