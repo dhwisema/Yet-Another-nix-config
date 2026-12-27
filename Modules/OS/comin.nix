@@ -42,15 +42,12 @@ in
 
   };
   systemd.services.comin.serviceConfig = {
-    ProtectKernelTunables = true;
-    ProtectKernelModules = true;
     ProtectKernelLogs = true;
     ProtectControlGroups = true;
     ProtectClock = true;
     ProtectHostname = true;
     PrivateDevices = true;
     PrivateTmp = true;
-    #ProtectHome = true;
     LockPersonality = true;
     MemoryDenyWriteExecute = true;
     RestrictRealtime = true;
