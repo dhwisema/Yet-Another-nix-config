@@ -7,6 +7,7 @@
     ../../Modules/Containers/immich.nix
     ../../Modules/Containers/victoriaLogs.nix
     ../../Modules/Containers/victoriaMetrics.nix
+    ../../Modules/Containers/grafana.nix
   ];
   fileSystems = {
     "/".options = [
