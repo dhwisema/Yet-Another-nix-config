@@ -61,7 +61,7 @@ in
     accelerationDevices = [ "/dev/dri/renderD128" ];
   };
   systemd.services.immich-server.serviceConfig = Hardening // {
-    PrivateDevices = false;
+    PrivateDevices = true;
     DevicePolicy = "closed";
     DeviceAllow = [
       "/dev/dri/renderD128 rw"
