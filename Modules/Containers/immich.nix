@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   Hardening = {
     # Filesystem isolation
@@ -61,7 +66,11 @@ in
     accelerationDevices = [ "/dev/dri/renderD128" ];
   };
   systemd.services.immich-server.serviceConfig = Hardening // {
-    PrivateDevices = true;
+
+    SystemCallFilter = lib.mkForce [
+      "@system-service"
+      "~@privileged"
+    ];
     DevicePolicy = "closed";
     DeviceAllow = [
       "/dev/dri/renderD128 rw"
