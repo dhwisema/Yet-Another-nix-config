@@ -4,47 +4,6 @@
   lib,
   ...
 }:
-let
-  Hardening = {
-    # Filesystem isolation
-    ProtectSystem = "strict";
-    ProtectHome = true;
-    PrivateTmp = true;
-    ProtectProc = "invisible";
-    ProcSubset = "pid";
-
-    # Kernel & Hardware protection
-    ProtectKernelTunables = true;
-    ProtectKernelModules = true;
-    ProtectKernelLogs = true;
-    ProtectControlGroups = true;
-    ProtectClock = true;
-    ProtectHostname = true;
-
-    # Privilege & Capability restrictions
-    NoNewPrivileges = true;
-    CapabilityBoundingSet = "";
-    AmbientCapabilities = "";
-    RestrictSUIDSGID = true;
-    LockPersonality = true;
-    RestrictRealtime = true;
-    RestrictNamespaces = true;
-    RemoveIPC = true;
-    UMask = "0077";
-
-    # Network & Syscall filtering
-    RestrictAddressFamilies = [
-      "AF_UNIX"
-      "AF_INET"
-      "AF_INET6"
-    ];
-    SystemCallArchitectures = "native";
-    SystemCallFilter = [
-      "@system-service"
-      "~@privileged"
-    ];
-  };
-in
 {
   hardware.graphics = {
     enable = true;
@@ -64,20 +23,14 @@ in
     host = "127.0.0.1";
     accelerationDevices = [ "/dev/dri/renderD128" ];
   };
-  systemd.services.immich-server.serviceConfig = Hardening // {
-
-    DevicePolicy = "closed";
-    DeviceAllow = [
-      "/dev/dri/renderD128 rw"
-      "/dev/dri/card0 rw"
-    ];
+  systemd.services.immich-server.serviceConfig = {
     ReadWritePaths = [
       config.services.immich.mediaLocation
       "/var/lib/immich"
     ];
   };
 
-  systemd.services.immich-machine-learning.serviceConfig = Hardening // {
+  systemd.services.immich-machine-learning.serviceConfig = {
     ReadWritePaths = [
       "/var/cache/immich"
       "/var/lib/immich"
