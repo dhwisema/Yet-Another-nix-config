@@ -27,6 +27,7 @@
     sops
     halloy
     signal-desktop
+    owmods-gui
   ];
   # xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }";
 }
