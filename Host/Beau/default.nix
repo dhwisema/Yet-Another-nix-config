@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ../../Modules/hardware/nvidia.nix
+    ./nvidia.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages;
