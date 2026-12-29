@@ -13,6 +13,11 @@
   };
   services.grafana = {
     enable = true;
+    log = {
+      mode = "console";
+      level = "debug";
+    };
+
     settings.security.secret_key = "$__file{${config.sops.secrets.secret_key.path}}";
     settings.server = {
       http_addr = "127.0.0.1";
