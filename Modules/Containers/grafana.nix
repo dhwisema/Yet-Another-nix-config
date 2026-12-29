@@ -13,7 +13,7 @@
   };
   services.grafana = {
     enable = true;
-    log = {
+    settings.log = {
       mode = "console";
       level = "debug";
     };
@@ -23,6 +23,8 @@
       http_addr = "127.0.0.1";
       http_port = 3001;
     };
+    provision.enable = true;
+    provision.datasources.settings.apiVersion = 1;
     provision.datasources.settings.datasources = [
       {
         name = "VictoriaMetrics";
