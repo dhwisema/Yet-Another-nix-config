@@ -32,7 +32,8 @@ in
   ];
   services.comin = {
     exporter = {
-      listen_address = "127.0.0.1:8429";
+      listen_address = "127.0.0.1";
+      port = 8429;
     };
     enable = true;
     remotes = [
