@@ -8,7 +8,7 @@
   sops.secrets."secret_key" = {
     sopsFile = ../../secrets/grafana.env;
     owner = config.systemd.services.grafana.serviceConfig.User;
-    group = config.systemd.services.grafana.serviceConfig.Group;
+    group = "grafana";
     format = "dotenv";
   };
   services.grafana = {
