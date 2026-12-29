@@ -8,7 +8,6 @@
     ../../Modules/Containers/victoriaLogs.nix
     ../../Modules/Containers/victoriaMetrics.nix
     ../../Modules/Containers/grafana.nix
-    ../../Modules/Containers/victoria_agents.nix
   ];
   fileSystems = {
     "/".options = [

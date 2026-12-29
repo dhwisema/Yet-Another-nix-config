@@ -25,11 +25,15 @@ in
 {
   imports = [
     inputs.comin.nixosModules.comin
+    ../Containers/victoria_agents.nix
   ];
   nixpkgs.overlays = [
     inputs.comin.overlays.default
   ];
   services.comin = {
+    exporter = {
+      listen_address = "127.0.0.1:8429";
+    };
     enable = true;
     remotes = [
       {
@@ -39,7 +43,6 @@ in
       }
     ];
     postDeploymentCommand = rebootScript;
-
   };
   systemd.services.comin.serviceConfig = {
     ProtectKernelLogs = true;
