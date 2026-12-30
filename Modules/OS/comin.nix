@@ -33,7 +33,7 @@ in
   services.comin = {
     exporter = {
       listen_address = "127.0.0.1";
-      port = 8429;
+      port = 4243;
     };
     enable = true;
     remotes = [
