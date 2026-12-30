@@ -3,7 +3,7 @@
     vmagent = {
       enable = true;
       remoteWrite = {
-        url = "https://victoria-metrics.cougar-betelgeuse.ts.net";
+        url = "https://victoria-metrics.cougar-betelgeuse.ts.net/api/v1/write";
       };
       checkConfig = true;
       #i fear i fear this makes me hate nixos
@@ -32,7 +32,7 @@
     vlagent = {
       enable = true;
       remoteWrite = {
-        url = "https://victoria-logs.cougar-betelgeuse.ts.net";
+        url = "https://victoria-logs.cougar-betelgeuse.ts.net/api/v1/write";
       };
     };
   };
