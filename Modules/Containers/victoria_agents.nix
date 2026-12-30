@@ -18,7 +18,7 @@
               {
                 targets = [ "127.0.0.1:4243" ];
                 labels = {
-                  instace = config.networking.hostName;
+                  instance = config.networking.hostName;
                   type = "comin";
                 };
               }
