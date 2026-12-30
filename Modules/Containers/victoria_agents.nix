@@ -16,7 +16,7 @@
             scrape_interval = "60s";
             static_configs = [
               {
-                targets = [ "127.0.0.01:4243" ];
+                targets = [ "127.0.0.1:4243" ];
                 labels = {
                   instace = config.networking.hostName;
                   type = "comin";
