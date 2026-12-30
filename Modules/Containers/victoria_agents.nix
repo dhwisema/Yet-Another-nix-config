@@ -13,7 +13,7 @@
         scrape_configs = [
           {
             job_name = "comin";
-            scrape_interval = "60s";
+            scrape_interval = "30s";
             static_configs = [
               {
                 targets = [ "127.0.0.1:4243" ];
@@ -24,9 +24,6 @@
               }
 
             ];
-          }
-          {
-
           }
 
         ];
